@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashank Sehrawat — Backend Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f6f3;
+  --surface:   #ffffff;
+  --surface2:  #f2f0ec;
+  --text:      #16150f;
+  --text2:     #4a4840;
+  --muted:     #96938c;
+  --accent:    #1a4480;
+  --accent-bg: rgba(26,68,128,0.06);
+  --accent-bd: rgba(26,68,128,0.18);
+  --border:    #e4e1da;
+  --shadow:    0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── SHELL ── */
+.shell {
+  display: grid;
+  grid-template-columns: 256px 1fr;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════
+   SIDEBAR
+══════════════════════════ */
+aside {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sid-profile {
+  padding: 36px 28px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a4480 0%, #3a74c0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.sid-profile h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.sid-profile .role-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-bd);
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+
+/* NAV */
+nav { padding: 16px 0; flex: 1; }
+
+.nav-section {
+  padding: 6px 20px 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 1px 8px;
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+  font-weight: 400;
+  border-left: 2px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 500;
+  border-left-color: var(--accent);
+}
+
+.nav-item svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.nav-item.active svg { opacity: 1; }
+
+/* SIDEBAR BOTTOM */
+.sid-bottom {
+  padding: 20px 28px;
+  border-top: 1px solid var(--border);
+}
+
+.sid-bottom-label {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.sid-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sid-link:hover { color: var(--accent); }
+
+.sid-link svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+.availability {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #2d7a4f;
+  font-weight: 500;
+}
+
+.avail-dot {
+  width: 7px;
+  height: 7px;
+  background: #2d7a4f;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ══════════════════════════
+   MAIN
+══════════════════════════ */
+main {
+  padding: 52px 60px;
+  max-width: 780px;
+}
+
+/* PAGES */
+.page { display: none; }
+.page.active {
+  display: block;
+  animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* PAGE HEADING */
+.pg-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.pg-title {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 36px;
+  color: var(--text);
+}
+
+.pg-title em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+/* ══════════════
+   HOME PAGE
+══════════════ */
+.home-bio {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--text2);
+  max-width: 600px;
+  margin-bottom: 36px;
+}
+
+.home-bio strong { color: var(--text); font-weight: 600; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.info-card:hover {
+  box-shadow: var(--shadow);
+  border-color: #d4d1ca;
+}
+
+.ic-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.ic-value {
+  font-family: 'Fraunces', serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.ic-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+}
+
+.open-to {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  box-shadow: var(--shadow-sm);
+  border-left: 3px solid var(--accent);
+}
+
+.open-to-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.open-to p {
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.75;
+}
+
+/* ══════════════
+   EXPERIENCE
+══════════════ */
+.job {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.job:hover { box-shadow: var(--shadow); }
+
+.job-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.job-left {}
+
+.job-title {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.job-co-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-company {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.job-badge {
+  font-size: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-bd);
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+.job-period {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: right;
+  flex-shrink: 0;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.job-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.job-bullets li {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+  padding-left: 18px;
+  position: relative;
+}
+
+.job-bullets li::before {
+  content: '↳';
+  position: absolute;
+  left: 0;
+  color: #c0bdb6;
+  font-size: 12px;
+  top: 2px;
+}
+
+/* ══════════════
+   SKILLS
+══════════════ */
+.skill-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.skb-title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pill {
+  font-size: 12.5px;
+  padding: 5px 13px;
+  border-radius: 6px;
+  font-weight: 400;
+  cursor: default;
+  transition: all 0.15s;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+}
+
+.pill:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-bd);
+}
+
+.pill.core {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-bd);
+  font-weight: 500;
+}
+
+/* ══════════════
+   PROJECTS
+══════════════ */
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+
+.project-card:hover { box-shadow: var(--shadow); }
+
+.proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.proj-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.proj-date {
+  font-size: 11.5px;
+  color: var(--muted);
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+
+.tag {
+  font-size: 11px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-bd);
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+/* ══════════════
+   EDUCATION
+══════════════ */
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.edu-degree {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.edu-school {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.edu-year {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 4px;
+  text-align: right;
+}
+
+/* ══════════════
+   MOBILE
+══════════════ */
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; }
+
+  aside {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: auto;
+    flex-direction: row;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    padding: 0;
+  }
+
+  .sid-profile, .sid-bottom, .nav-section { display: none; }
+
+  nav {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .nav-item {
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 4px 8px;
+    font-size: 9.5px;
+    border-radius: 0;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    border-left: none;
+    border-top: 2px solid transparent;
+  }
+
+  .nav-item.active {
+    border-top-color: var(--accent);
+    border-left-color: transparent;
+    background: var(--accent-bg);
+  }
+
+  .nav-item svg { width: 16px; height: 16px; }
+
+  main { padding: 28px 18px 88px; }
+  .pg-title { font-size: 26px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .job-top, .proj-top { flex-direction: column; gap: 4px; }
+  .job-period, .proj-date { text-align: left; }
+  .edu-card { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside>
+  <div class="sid-profile">
+    <div class="avatar">SS</div>
+    <h1>Shashank Sehrawat</h1>
+    <span class="role-tag">Backend Engineer</span>
+  </div>
+
+  <nav>
+    <div class="nav-section">Menu</div>
+
+    <div class="nav-item active" onclick="show('home',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </div>
+
+    <div class="nav-item" onclick="show('experience',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      Experience
+    </div>
+
+    <div class="nav-item" onclick="show('skills',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Skills
+    </div>
+
+    <div class="nav-item" onclick="show('projects',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Projects
+    </div>
+
+    <div class="nav-item" onclick="show('education',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Education
+    </div>
+  </nav>
+
+  <div class="sid-bottom">
+    <div class="sid-bottom-label">Contact</div>
+    <a class="sid-link" href="mailto:shashanksehrawat27@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      shashanksehrawat27@gmail.com
+    </a>
+    <a class="sid-link" href="tel:+919811793992">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.15 3 2 2 0 012.11 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +91 98117 93992
+    </a>
+    <a class="sid-link" href="https://linkedin.com/in/shashank-sehrawat-9946651a7/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn ↗
+    </a>
+    <div class="availability">
+      <div class="avail-dot"></div>
+      Open to opportunities
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main>
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <div class="pg-label">Introduction</div>
+    <h2 class="pg-title">Backend Engineer,<br><em>Hyderabad</em></h2>
+
+    <p class="home-bio">
+      I'm a backend engineer with <strong>3.5+ years of experience</strong> designing and building distributed systems, REST APIs, messaging pipelines, and CLI-driven infrastructure. I've spent my career at <strong>Qualcomm</strong> working on high-scale backend services that power developer workflows for tens of thousands of engineers worldwide.
+    </p>
+    <p class="home-bio" style="margin-top: -20px;">
+      My work spans the full backend lifecycle — from <strong>API design and authentication systems</strong> (OAuth 2.0, Okta) to <strong>async messaging with Kafka</strong>, <strong>cross-platform service architecture</strong>, and <strong>CI/CD automation</strong>. I care about systems that are reliable, testable, and maintainable at scale.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="ic-label">Current Role</div>
+        <div class="ic-value">Senior Software Engineer</div>
+        <div class="ic-sub">Qualcomm · Hyderabad</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">Primary Stack</div>
+        <div class="ic-value">Java · TypeScript · Node.js</div>
+        <div class="ic-sub">Spring Boot · Kafka · MySQL</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">Location</div>
+        <div class="ic-value">Hyderabad, India</div>
+        <div class="ic-sub">Open to Bengaluru roles</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">Education</div>
+        <div class="ic-value">B.Tech CS — IIIT Delhi</div>
+        <div class="ic-sub">Class of 2022</div>
+      </div>
+    </div>
+
+    <div class="open-to">
+      <div class="open-to-label">Currently Looking For</div>
+      <p>Senior Backend / SDE-2 roles at product companies, GCCs, or well-funded startups in Bengaluru. Interested in platform engineering, fintech backends, or high-scale API systems where reliability, performance, and clean architecture matter.</p>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div id="experience" class="page">
+    <div class="pg-label">Work history</div>
+    <h2 class="pg-title">Experience</h2>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-left">
+          <div class="job-title">Senior Software Engineer</div>
+          <div class="job-co-row">
+            <span class="job-company">Qualcomm</span>
+            <span class="job-badge">Current</span>
+          </div>
+        </div>
+        <div class="job-period">Nov 2025 – Present<br>Hyderabad</div>
+      </div>
+      <ul class="job-bullets">
+        <li>Architected a modular service layer using the Adapter Pattern across 3 backend developer tools — centralizing API communication, retry logic, error handling, and telemetry in a single reusable abstraction.</li>
+        <li>Designed and shipped a Windows proxy adapter to resolve backend connectivity issues for China-based users, enabling consistent global service access without per-client changes.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-left">
+          <div class="job-title">Software Engineer</div>
+          <div class="job-co-row">
+            <span class="job-company">Qualcomm</span>
+          </div>
+        </div>
+        <div class="job-period">Dec 2023 – Nov 2025<br>Hyderabad</div>
+      </div>
+      <ul class="job-bullets">
+        <li>Backend contributor to the Qualcomm Software Center (QSC) — a platform serving 10,000+ developers globally with SDK discovery, installation, and device flashing workflows.</li>
+        <li>Built a cross-platform backend CLI in TypeScript/Node.js handling SDK downloads, build orchestration, and flashing pipelines — reducing end-to-end developer setup time from 10+ hours to under 1.5 hours.</li>
+        <li>Engineered an authentication system migration from legacy ROPC to Okta-based OAuth 2.0 token management — eliminated plaintext password transmission and introduced reliable offline token caching.</li>
+        <li>Designed a shared TypeScript backend library used across both CLI and UI surfaces, encapsulating common workflow logic and reducing duplication and maintenance overhead across codebases.</li>
+        <li>Automated the full release pipeline with GitHub Actions — covering quality gates, test runs, semantic versioning, and artifact publishing, reducing manual release overhead by ~50%.</li>
+        <li>Drove unit test coverage for core backend libraries from 12% to 76%, catching regressions earlier and significantly reducing post-release defects.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <div class="job-left">
+          <div class="job-title">Associate Software Engineer</div>
+          <div class="job-co-row">
+            <span class="job-company">Qualcomm</span>
+          </div>
+        </div>
+        <div class="job-period">Sept 2022 – Dec 2023<br>Hyderabad</div>
+      </div>
+      <ul class="job-bullets">
+        <li>Built a C#/.NET backend system for compiling, packaging, and publishing internal developer tools — handling resource bundling, artifact generation, and server-side distribution.</li>
+        <li>Designed backend packaging libraries that assembled user-provided inputs into versioned distributable bundles for cross-platform delivery — later integrated into QSC as a core component.</li>
+        <li>Validated installations across all Ubuntu LTS and Windows variants using VMs and WSL, ensuring consistent backend behavior and artifact integrity across environments.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" class="page">
+    <div class="pg-label">Technical profile</div>
+    <h2 class="pg-title">Skills</h2>
+
+    <div class="skill-block">
+      <div class="skb-title">Languages</div>
+      <div class="pill-row">
+        <span class="pill core">Java</span>
+        <span class="pill core">TypeScript</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">C#</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skb-title">Backend Frameworks & Runtime</div>
+      <div class="pill-row">
+        <span class="pill core">Spring Boot</span>
+        <span class="pill core">Node.js</span>
+        <span class="pill">.NET / C#</span>
+        <span class="pill">REST API Design</span>
+        <span class="pill">Microservices</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skb-title">Data & Messaging</div>
+      <div class="pill-row">
+        <span class="pill core">MySQL</span>
+        <span class="pill core">Apache Kafka</span>
+        <span class="pill">JPA / Hibernate</span>
+        <span class="pill">Async Messaging</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skb-title">Security & Auth</div>
+      <div class="pill-row">
+        <span class="pill core">OAuth 2.0</span>
+        <span class="pill core">Okta</span>
+        <span class="pill">Token Management</span>
+        <span class="pill">Offline Auth Flows</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skb-title">DevOps & Infrastructure</div>
+      <div class="pill-row">
+        <span class="pill core">GitHub Actions</span>
+        <span class="pill core">Docker</span>
+        <span class="pill">CI/CD Pipelines</span>
+        <span class="pill">Linux</span>
+        <span class="pill">WSL</span>
+        <span class="pill">Cross-platform</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skb-title">Architecture Patterns</div>
+      <div class="pill-row">
+        <span class="pill">Adapter Pattern</span>
+        <span class="pill">Service Layer Design</span>
+        <span class="pill">API Gateway</span>
+        <span class="pill">Concurrency Control</span>
+        <span class="pill">Retry & Telemetry</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projects" class="page">
+    <div class="pg-label">Personal work</div>
+    <h2 class="pg-title">Projects</h2>
+
+    <div class="project-card">
+      <div class="proj-top">
+        <div class="proj-name">Online Auction — Backend System</div>
+        <div class="proj-date">Sept 2024</div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Apache Kafka</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">JPA / Hibernate</span>
+        <span class="tag">Swagger</span>
+      </div>
+      <ul class="job-bullets">
+        <li>Designed and implemented a full auction backend service using Spring Boot — layered architecture with REST controllers, service layer, repositories, and DTOs.</li>
+        <li>Built concurrent bid placement with optimistic locking to prevent race conditions and guarantee exactly one correct highest-bid outcome per auction.</li>
+        <li>Integrated Apache Kafka as an async event bus for auction-completion notifications, decoupling the core auction flow from downstream consumers.</li>
+        <li>Persisted all domain data (auctions, vendors, users, bids) in MySQL via JPA/Hibernate with clean entity modeling. APIs documented end-to-end with Swagger UI.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div id="education" class="page">
+    <div class="pg-label">Academic background</div>
+    <h2 class="pg-title">Education</h2>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">B.Tech — Computer Science Engineering</div>
+        <div class="edu-school">
+          Indraprastha Institute of Information Technology, Delhi<br>
+          One of India's top-ranked CS engineering institutions
+        </div>
+      </div>
+      <div class="edu-year">2018 – 2022</div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
